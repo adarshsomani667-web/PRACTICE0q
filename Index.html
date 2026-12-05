@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PRACTICE — Working prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--bg2:#EAF3FD;--card:rgba(255,255,255,.8);--nav:rgba(255,255,255,.88);--ink:#0A2F4F;--mut:#47698A;--line:#D5E5F5;--pri:#1D6FD6;--pri2:#1858AD;--tint:#E6F0FB;--tx:#1558B0;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#06121F;--bg2:#0B2038;--card:rgba(16,38,62,.8);--nav:rgba(6,18,31,.88);--ink:#E6F0FB;--mut:#9DB8D4;--line:#1D3A58;--pri:#3B8CF0;--pri2:#5BA0F5;--tint:#12304D;--tx:#8DBDF7;--on:#04101D;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#06121F;--bg2:#0B2038;--card:rgba(16,38,62,.8);--nav:rgba(6,18,31,.88);--ink:#E6F0FB;--mut:#9DB8D4;--line:#1D3A58;--pri:#3B8CF0;--pri2:#5BA0F5;--tint:#12304D;--tx:#8DBDF7;--on:#04101D;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--nav);backdrop-filter:blur(14px)}
+h1,h2,h3,p{margin:0}button{font:inherit;color:inherit;cursor:pointer}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 24px;position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--nav);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-weight:700;letter-spacing:.14em;font-size:15px;color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.links{display:flex;gap:2px;align-items:center}
+.links a,.links .l{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;border:0;background:none;color:var(--mut);font-size:14px;text-decoration:none}
+.links a:hover,.links .l:hover{color:var(--pri)}
+.links [aria-current]{color:var(--tx);font-weight:600}
+.drawer{display:flex;flex-direction:column;padding:6px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+.drawer[hidden]{display:none}
+.drawer a,.drawer button{min-height:44px;display:flex;align-items:center;border:0;background:none;color:var(--ink);text-decoration:none;font-size:15px;text-align:left}
+main{max-width:1120px;margin:0 auto;padding:36px 20px 64px}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.015em}
+.h{font-size:clamp(38px,6vw,60px);line-height:1.05}.h2{font-size:30px;margin:36px 0 12px}
+.sub{color:var(--mut);font-size:18px;line-height:1.6;margin-top:12px}.sub.l{max-width:560px}
+.mut,small{color:var(--mut)}small{font-size:13px}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;background:var(--pri);color:var(--on);border:0;font-weight:600;font-size:15px;text-decoration:none}
+.btn:hover{background:var(--pri2)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn[disabled]{opacity:.55;cursor:not-allowed}
+.glass{background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 40px rgba(29,111,214,.08)}
+.pad{padding:20px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}.grow{flex:1;min-width:0}
+.sq,.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--mut);font-size:14px}
+.sq:hover,.chip:hover{border-color:var(--pri);color:var(--ink)}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--tx);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ib.pri{background:var(--pri);color:var(--on);border-color:var(--pri)}.links .burger{display:none}
+.hero{text-align:center;padding:72px 20px 56px;border-radius:28px;background:linear-gradient(var(--bg2),var(--bg))}
+.eb{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--tx)}
+.hero h1{font-size:clamp(44px,8vw,88px);line-height:1.02;margin:18px auto 0;max-width:900px}.hero h1 span{color:var(--pri)}
+.hero .sub{margin:22px auto 0;max-width:560px}.hero .row{justify-content:center;margin-top:32px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin:56px 0 24px}
+.steps h3{font-size:28px;margin:6px 0}.steps p{color:var(--mut)}
+.filt{margin:28px 0}
+.srch{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;color:var(--mut);background:var(--bg)}
+.srch input{border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:14px;width:150px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}.grid.two{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:28px}
+.card{display:flex;flex-direction:column;gap:10px;padding:22px;text-align:left;color:var(--ink)}.card:hover{border-color:var(--pri)}
+.card h3{font-size:28px}.card p{color:var(--mut);font-size:15px}
+.ic{width:44px;height:44px;border-radius:14px;background:var(--tint);color:var(--tx);display:flex;align-items:center;justify-content:center}.ic.big{width:56px;height:56px}
+.lv{display:flex;gap:6px;flex-wrap:wrap}.lv i{font-style:normal;font-size:12px;padding:4px 10px;border-radius:999px;background:var(--tint)}
+.go{display:flex;gap:6px;align-items:center;font-size:14px;font-weight:600;color:var(--tx)}
+.back{display:inline-flex;min-height:44px;align-items:center;color:var(--tx);text-decoration:none;font-size:14px}
+.skh{display:flex;gap:16px;align-items:center;margin:8px 0 24px}
+.bar{height:8px;border-radius:99px;background:var(--tint);overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--pri);border-radius:99px}
+.lrow{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 10px;margin-top:6px;border:0;border-radius:14px;background:none;text-align:left}
+.lrow:hover:not(:disabled){background:var(--tint)}.lrow:disabled{opacity:.6;cursor:not-allowed}.lrow b{display:block;font-size:15px}
+.dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex:none}.dot.dn{background:var(--pri);border-color:var(--pri);color:var(--on)}
+.room{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:start}
+.chat{display:flex;flex-direction:column;overflow:hidden;min-height:540px}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--line)}.chead h1{font-size:30px}
+.pill{font-size:13px;font-weight:600;color:var(--tx);background:var(--tint);padding:6px 14px;border-radius:99px}
+.log{flex:1;padding:20px;display:flex;flex-direction:column;gap:12px;max-height:54vh;overflow:auto}
+.b{padding:12px 16px;border-radius:16px;max-width:560px;line-height:1.55;font-size:15px}
+.b.t{background:var(--bg);border:1px solid var(--line)}.b.u{background:var(--pri);color:var(--on);align-self:flex-end}.b.c{background:var(--tint);border:1px solid var(--line)}.b.c .row{margin-top:10px}
+.comp{padding:14px 20px 18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}.inrow{display:flex;gap:10px;align-items:center}
+textarea{width:100%;min-height:44px;padding:11px 16px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;resize:none;outline:0}
+textarea:focus,.srch:focus-within{border-color:var(--pri)}.sr{position:absolute;left:-9999px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:28px}.stats b{display:block;font:400 48px/1.1 'Instrument Serif',Georgia,serif}.stats span{color:var(--mut);font-size:14px}
+.srow{padding:8px 0}.ms{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.ms1{display:flex;gap:10px;align-items:center;color:var(--mut)}.ms1.got{color:var(--ink)}.ms1.got svg{color:var(--pri)}
+.plan{display:flex;flex-direction:column;gap:14px}.plan h3{font-size:34px}.plan ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;flex:1}
+.plan li{display:flex;gap:10px;align-items:flex-start;color:var(--mut)}.plan li svg{color:var(--pri);margin-top:3px}.pro{border-color:var(--pri)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90vw}.toast.on{opacity:1}
+.foot{text-align:center;color:var(--mut);font-size:13px;padding:0 20px 32px}
+@media(min-width:761px){.drawer{display:none!important}}
+@media(max-width:760px){.nav{padding:6px 14px}.links .x{display:none}.links .burger{display:inline-flex}main{padding:24px 14px 48px}.room{grid-template-columns:1fr}.path{display:none}.hero{padding:48px 16px 40px}.log{max-height:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="nav"><a class="logo" href="#home">PRACTICE</a><nav class="links" aria-label="Main"><a class="x" href="#explore">Explore</a><button class="l x" data-how>How it works</button><a class="x" href="#progress">My progress</a><a href="#pricing">Pricing</a><button class="l x" data-si>Sign in</button><button class="ib burger" data-burger aria-label="Open menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></nav></header>
+<div class="drawer" id="dr" hidden><a href="#explore">Explore</a><button data-how>How it works</button><a href="#progress">My progress</a><button data-si>Sign in</button></div>
+<main id="app"></main>
+<p class="foot">Interactive prototype. Progress is saved on this device only.</p>
+<div id="toast" class="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),app=$('#app'),
+ic=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`,
+AR='M5 12h14M13 6l6 6-6 6',MIC='M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3zM5 11a7 7 0 0014 0M12 18v3',SEND='M12 19V5M6 11l6-6 6 6',CK='M5 12l5 5 9-10',
+S=[
+{id:'code',n:'Programming',i:'M8 8l-5 4 5 4M16 8l5 4-5 4',d:'Python, web and problem solving, learned by building small things.',L:['Variables','Conditions','Loops','Functions'],q:'In Python, which line stores the number 5 in a variable called age?',kw:/age\s*=\s*5/i,hint:'A variable is a name, an equals sign, then the value.',alt:'Think of a labelled box: the label is age, and 5 goes inside.',a:'age = 5'},
+{id:'fin',n:'Finance',i:'M3 17l6-6 4 4 8-8M15 7h6v6',d:'Money basics, investing and how to read the numbers behind decisions.',L:['Income and spending','Budgeting','Compound interest','Risk and return'],q:'If you earn 1000 and spend 800 each month, how much do you save?',kw:/\b200\b/,hint:'Savings = income minus spending.',alt:'Money in, minus money out, is what stays with you.',a:'200'},
+{id:'des',n:'Design',i:'M4 20l4-1 11-11-3-3L5 16z',d:'Layout, colour and type, with feedback on every piece you make.',L:['Hierarchy','Colour','Typography','Layout'],q:'Which draws the eye first: big bold text or small light text?',kw:/big|bold|larg/i,hint:'Size and weight signal importance.',alt:'Readers scan for the loudest shape first.',a:'big bold text'},
+{id:'com',n:'Communication',i:'M4 5h16v11H9l-5 4z',d:'Speak, write and listen with clarity. Practise out loud with your teacher.',L:['Active listening','Clear speaking','Writing clearly','Hard conversations'],q:'In active listening, what should you do before you reply?',kw:/summar|paraphras|repeat|understand|clarif/i,hint:'Show you understood before you respond.',alt:'Say back what you heard, in your own words.',a:'summarise what you heard'},
+{id:'biz',n:'Business',i:'M3 8h18v12H3zM9 8V4h6v4',d:'Validate ideas, sell, and run the basics of a company from day one.',L:['Finding a problem','Validating an idea','Pricing','First customers'],q:'Before building a product, what is the cheapest way to test demand?',kw:/ask|talk|interview|survey|customer|sell/i,hint:'Learn from real people before you build.',alt:'Ask a few likely customers, or try to sell it before it exists.',a:'talk to potential customers'},
+{id:'mat',n:'Mathematics',i:'M6 7h12M9 7v10M15 7v10',d:'From arithmetic to algebra, with worked examples and step-by-step hints.',L:['Fractions','Ratios and percent','Algebra basics','Equations'],q:'What is 1/2 + 1/4?',kw:/3\s*\/\s*4|0?\.75|three quarters/i,hint:'Give both fractions the same denominator.',alt:'Half is 2/4, so add 2/4 and 1/4.',a:'3/4'}],
+LV=['Beginner','Beginner','Intermediate','Advanced'];
+let P={done:{},days:[],voice:false},R=null,V={sk:'code'},F={q:'',c:'All'},H=0,tm;
+try{Object.assign(P,JSON.parse(localStorage.getItem('pr1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('pr1',JSON.stringify(P))}catch(e){}},
+ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),
+streak=()=>{let n=0,d=new Date();if(!P.days.includes(ds(d)))d.setDate(d.getDate()-1);while(P.days.includes(ds(d))){n++;d.setDate(d.getDate()-1)}return n},
+sk=id=>S.find(s=>s.id===id),cnt=s=>[0,1,2,3].filter(i=>P.done[s.id+':'+i]).length,
+bar=(a,b)=>`<div class="bar" role="img" aria-label="${a} of ${b} lessons"><i style="width:${a/b*100}%"></i></div>`,
+rows=s=>s.L.map((t,i)=>{const dn=P.done[s.id+':'+i],lk=i>0&&!P.done[s.id+':'+(i-1)];return `<button class="lrow" data-lesson="${i}" ${lk?'disabled':''}><span class="dot ${dn?'dn':''}">${dn?ic(CK):i+1}</span><span class="grow"><b>${t}</b><small>${LV[i]}</small></span><small>${dn?'Done':lk?'Locked':'Open'}</small></button>`}).join(''),
+steps=(s,li)=>{const t=s.L[li],g=[{q:`Let’s work on “${t}”. In your own words, what do you already know about it?`,min:3,ok:'Good, that gives me a starting point.'},{q:`Now apply it: describe one small thing you could do today to practise “${t}”.`,min:4,ok:'Nice. Small, concrete steps are how skills stick.'}];return li?g:[{q:s.q,kw:s.kw,hint:s.hint,alt:s.alt,a:s.a,ok:'Exactly right.'},g[1]]},
+stp=()=>steps(sk(R.id),R.li),cur=()=>stp()[R.si],nr=(id,li)=>({id,li,si:0,tries:0,fin:false,log:[]}),
+li=a=>'<ul>'+a.map(x=>`<li>${ic(CK)}${x}</li>`).join('')+'</ul>';
+function note(x){const t=$('#toast');t.textContent=x;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),2800)}
+function speak(x){if(!P.voice||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(x))}catch(e){}}
+function add(m){const l=$('#log');if(!l)return;const d=document.createElement('div');d.className='b '+m.r;if(m.r==='c')d.innerHTML=`<strong>Lesson complete</strong><div class="row">${R.li<3?'<button class="btn" data-nl>Next lesson</button>':''}<a class="btn ghost" href="#progress">See my progress</a></div>`;else d.textContent=m.x;l.appendChild(d);d.scrollIntoView({block:'nearest'})}
+function say(x,w=400){const r=R;setTimeout(()=>{r.log.push({r:'t',x});if(r===R){add({r:'t',x});speak(x)}},w)}
+function upd(){const e=$('#stp');if(e)e.textContent=R.fin?'Complete':`Question ${Math.min(R.si+1,stp().length)} of ${stp().length}`}
+function next(){R.tries=0;R.si++;upd();cur()?say(cur().q,1100):finish()}
+function finish(){R.fin=true;P.done[R.id+':'+R.li]=1;const t=ds(new Date());if(!P.days.includes(t))P.days.push(t);save();upd();say('Lesson complete. Small steps like this are how skills stick.',1100);const r=R;setTimeout(()=>{r.log.push({r:'c'});if(r===R)add({r:'c'})},1700)}
+function send(t){const i=$('#inp');t=(t!==undefined?t:i.value).trim();if(!t||R.fin)return;i.value='';R.log.push({r:'u',x:t});add({r:'u',x:t});const st=cur();if(!st)return;const ok=st.kw?st.kw.test(t):t.split(/\s+/).length>=st.min;
+if(ok){say(st.ok);next()}else if(++R.tries>=2){say(st.a?`Let’s look at it together. The answer is “${st.a}”.`:'That’s fine, let’s keep going.');next()}else say('Not quite yet. '+(st.hint||'Try one short sentence.'))}
+function mic(){const C=window.SpeechRecognition||window.webkitSpeechRecognition;if(!C){note('Voice input isn’t available in this browser.');return}try{const r=new C();r.lang='en-IN';r.onresult=e=>send(e.results[0][0].transcript);r.onerror=()=>note('Couldn’t hear that. Try typing.');r.start();note('Listening…')}catch(e){note('Voice input isn’t available here.')}}
+function start(id,l){R=nr(id,l);V.sk=id;if(location.hash==='#room')route();else location.hash='room'}
+function mount(){R.log.forEach(add);upd();if(!R.log.length)say(`Hi, I’m your ${sk(R.id).n} teacher. ${cur().q}`,500)}
+function cards(){const q=F.q.toLowerCase(),l=S.filter(s=>(F.c==='All'||s.n===F.c)&&(s.n+s.d).toLowerCase().includes(q));$('#grid').innerHTML=l.map(s=>`<button class="glass card" data-skill="${s.id}"><span class="ic">${ic(s.i)}</span><h3 class="serif">${s.n}</h3><p>${s.d}</p><div class="lv"><i>Beginner</i><i>Intermediate</i><i>Advanced</i></div>${cnt(s)?`<small>${cnt(s)} of 4 lessons done</small>`:''}<span class="go">Open path ${ic(AR)}</span></button>`).join('')||'<p class="mut">No skills match yet.</p>';document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.chip===F.c))}
+const VIEWS={
+home:()=>`<section class="hero"><p class="eb">An AI teacher for every skill</p><h1 class="serif">Day one to one day.<br><span>The journey starts here.</span></h1><p class="sub">PRACTICE teaches by talking with you. It explains, asks and guides your practice until the skill is yours.</p><div class="row"><a class="btn" href="#explore">Start Learning ${ic(AR)}</a><button class="btn ghost" data-live>Try a live lesson</button></div></section>
+<section id="how" class="steps"><div><small style="color:var(--tx);font-weight:600">01</small><h3 class="serif">Pick a skill</h3><p>Programming, finance, design, communication, business and more.</p></div><div><small style="color:var(--tx);font-weight:600">02</small><h3 class="serif">Learn by conversation</h3><p>Your teacher asks before it tells, gives hints, and adapts to your answers.</p></div><div><small style="color:var(--tx);font-weight:600">03</small><h3 class="serif">Practise and progress</h3><p>Finish lessons to unlock the next one and build a streak.</p></div></section>
+<div class="glass pad"><b>The learning loop</b><p class="mut" style="margin-top:6px">Ask a question → check the answer → hint if stuck → move on → record progress. Try it in the live lesson.</p></div>`,
+explore:()=>`<h1 class="serif h">Explore skills</h1><p class="sub l">Choose a skill. Your AI teacher builds the path from beginner to advanced.</p><div class="row filt"><label class="srch">${ic('M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5')}<input id="q" aria-label="Search skills" placeholder="Search skills"></label>${['All',...S.map(s=>s.n)].map(c=>`<button class="chip" data-chip="${c}">${c}</button>`).join('')}</div><div id="grid" class="grid"></div>`,
+skill:()=>{const s=sk(V.sk),c=cnt(s);return `<a class="back" href="#explore">← All skills</a><div class="skh"><span class="ic big">${ic(s.i)}</span><div><h1 class="serif h">${s.n}</h1><p class="sub l" style="margin-top:6px">${s.d}</p></div></div><div class="glass pad"><div class="row sp"><b>Your path</b><small>${c} of 4 lessons</small></div>${bar(c,4)}${rows(s)}</div>`},
+room:()=>{const s=sk(R.id);return `<div class="room"><aside class="glass pad path"><b>${s.n} path</b>${rows(s)}</aside><section class="glass chat"><div class="chead"><div><h1 class="serif">${s.L[R.li]}</h1><small>${s.n} · Lesson ${R.li+1} of 4 · <span id="stp"></span></small></div><div class="row"><span class="pill">Guided mode</span><button class="sq" data-voice aria-pressed="${P.voice}">Voice ${P.voice?'on':'off'}</button></div></div><div id="log" class="log" aria-live="polite"></div><div class="comp"><div class="row"><button class="sq" data-hint>Hint</button><button class="sq" data-alt>Explain differently</button><button class="sq" data-show>Show answer</button></div><div class="inrow"><button class="ib" data-mic aria-label="Talk to your teacher">${ic(MIC)}</button><label class="grow"><span class="sr">Your answer</span><textarea id="inp" rows="1" placeholder="Type your answer, or tap the mic"></textarea></label><button class="ib pri" data-send aria-label="Send">${ic(SEND)}</button></div></div></section></div>`},
+progress:()=>{const n=Object.keys(P.done).length,st=streak(),M=[['First lesson',n>=1],['Three lessons',n>=3],['One skill path finished',S.some(s=>cnt(s)==4)],['Three-day streak',st>=3]];return `<h1 class="serif h">My progress</h1><p class="sub l">Everything here comes from the lessons you complete in this demo.</p><div class="stats"><div class="glass pad"><b>${n}</b><span>Lessons completed</span></div><div class="glass pad"><b>${st}</b><span>Day streak</span></div><div class="glass pad"><b>${S.filter(s=>cnt(s)).length}</b><span>Skills started</span></div></div><h2 class="serif h2">Skill development</h2><div class="glass pad">${S.map(s=>{const c=cnt(s);return `<div class="srow"><div class="row sp"><span>${s.n}</span><small>${['Not started','Beginner','Beginner','Intermediate','Advanced'][c]}</small></div>${bar(c,4)}</div>`}).join('')}</div><h2 class="serif h2">Milestones</h2><div class="ms">${M.map(m=>`<div class="glass pad ms1 ${m[1]?'got':''}">${ic(m[1]?CK:'M12 5v14M5 12h14')}<span>${m[0]}</span></div>`).join('')}</div><p style="margin-top:28px"><button class="sq" data-reset>Reset demo data</button></p>`},
+pricing:()=>`<h1 class="serif h">Pricing</h1><p class="sub l">Start free. Upgrade when you want the full teacher. Prices will be announced at launch.</p><div class="grid two"><div class="glass pad plan"><h3 class="serif">Free</h3>${li(['Text-based AI teacher','Guided practice and hints','Progress, streaks and milestones','One active skill path'])}<a class="btn ghost" href="#explore">Start free</a></div><div class="glass pad plan pro"><h3 class="serif">Premium</h3>${li(['Everything in Free','Voice teaching','Unlimited skill paths','Adaptive curriculum and assessments','Advanced progress analytics'])}<button class="btn" disabled>Coming soon</button></div></div>`};
+function route(){const h=(location.hash||'#home').slice(1),k=VIEWS[h]?h:'home';if(k==='room'&&!R){R=nr('code',0);V.sk='code'}app.innerHTML=VIEWS[k]();$('#dr').hidden=true;$('[data-burger]').setAttribute('aria-expanded','false');document.querySelectorAll('.links a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+k));if(k==='explore'){$('#q').value=F.q;cards()}if(k==='room')mount();if(H){H=0;const e=$('#how');e&&e.scrollIntoView()}else scrollTo(0,0)}
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+if(d.burger!==undefined){const r=$('#dr');r.hidden=!r.hidden;t.setAttribute('aria-expanded',String(!r.hidden));return}
+$('#dr').hidden=true;
+if(d.how!==undefined){if((location.hash||'#home')==='#home'){const x=$('#how');x&&x.scrollIntoView()}else{H=1;location.hash='home'}}
+else if(d.si!==undefined)note('Sign in arrives with the real app (accounts and saved progress).')
+else if(d.live!==undefined)start('code',0)
+else if(d.skill){V.sk=d.skill;location.hash='skill'}
+else if(d.lesson!==undefined)start(V.sk,+d.lesson)
+else if(d.chip!==undefined){F.c=d.chip;cards()}
+else if(d.nl!==undefined)start(R.id,R.li+1)
+else if(d.hint!==undefined){const s=cur();if(s&&!R.fin)say(s.hint||'Try one short sentence. There is no wrong answer here.')}
+else if(d.alt!==undefined){const s=cur();if(s&&!R.fin)say(s.alt||'Start with one example you have seen or used.')}
+else if(d.show!==undefined){const s=cur();if(s&&!R.fin){say(s.a?`The answer is “${s.a}”. Let’s move on.`:'There’s no single right answer here. Let’s move on.');next()}}
+else if(d.send!==undefined)send()
+else if(d.mic!==undefined)mic()
+else if(d.voice!==undefined){P.voice=!P.voice;save();t.textContent='Voice '+(P.voice?'on':'off');t.setAttribute('aria-pressed',String(P.voice));if(P.voice)speak('Voice is on.');else try{speechSynthesis.cancel()}catch(x){}}
+else if(d.reset!==undefined){if(d.arm){P.done={};P.days=[];save();R=null;route()}else{t.dataset.arm='1';t.textContent='Tap again to reset'}}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){F.q=e.target.value;cards()}});
+document.addEventListener('keydown',e=>{if(e.target.id==='inp'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
